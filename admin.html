@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Панель управления — АНО «Светлое Будущее»</title>
+  <style>
+    :root {
+      --navy:   #1a1b4b;
+      --orange: #f5821f;
+      --blue:   #4b6cb7;
+      --green:  #4caf50;
+      --white:  #ffffff;
+      --light:  #f5f6fa;
+      --border: #e5e7eb;
+      --text:   #2c2c3e;
+      --muted:  #6b7280;
+      --radius: 8px;
+      --font: 'Segoe UI', system-ui, -apple-system, Arial, sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: var(--font);
+      background: var(--light);
+      color: var(--text);
+      min-height: 100vh;
+    }
+
+    /* ── Top bar ── */
+    .topbar {
+      background: var(--navy);
+      height: 64px;
+      display: flex;
+      align-items: center;
+      padding: 0 32px;
+      gap: 16px;
+    }
+
+    .topbar img { width: 36px; height: 36px; border-radius: 50%; object-fit: cover; }
+
+    .topbar-title {
+      color: var(--white);
+      font-weight: 700;
+      font-size: 1rem;
+    }
+
+    .topbar-sub {
+      color: rgba(255,255,255,0.5);
+      font-size: 0.82rem;
+      margin-left: auto;
+    }
+
+    /* ── Login screen ── */
+    .login-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: calc(100vh - 64px);
+      padding: 32px;
+    }
+
+    .login-card {
+      background: var(--white);
+      border-radius: 16px;
+      padding: 48px 40px;
+      width: 100%;
+      max-width: 420px;
+      box-shadow: 0 8px 40px rgba(0,0,0,0.1);
+      text-align: center;
+    }
+
+    .login-card img {
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      object-fit: cover;
+      margin: 0 auto 24px;
+    }
+
+    .login-card h1 {
+      font-size: 1.4rem;
+      color: var(--navy);
+      margin-bottom: 8px;
+    }
+
+    .login-card p {
+      color: var(--muted);
+      font-size: 0.9rem;
+      margin-bottom: 32px;
+    }
+
+    .field-group {
+      text-align: left;
+      margin-bottom: 16px;
+    }
+
+    .field-group label {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .field-group input,
+    .field-group textarea,
+    .field-group select {
+      width: 100%;
+      padding: 10px 14px;
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      font-family: var(--font);
+      font-size: 0.95rem;
+      color: var(--text);
+      background: var(--white);
+      transition: border-color 0.2s, box-shadow 0.2s;
+      outline: none;
+    }
+
+    .field-group input:focus,
+    .field-group textarea:focus {
+      border-color: var(--blue);
+      box-shadow: 0 0 0 3px rgba(75,108,183,0.15);
+    }
+
+    .field-group textarea {
+      resize: vertical;
+      min-height: 90px;
+      line-height: 1.6;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 11px 28px;
+      border-radius: var(--radius);
+      font-family: var(--font);
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      border: none;
+      transition: background 0.2s, transform 0.15s;
+    }
+
+    .btn-primary {
+      background: var(--orange);
+      color: var(--white);
+      width: 100%;
+      justify-content: center;
+    }
+
+    .btn-primary:hover { background: #d96e10; transform: translateY(-1px); }
+
+    .btn-success {
+      background: var(--green);
+      color: var(--white);
+    }
+
+    .btn-success:hover { background: #3d9c42; }
+
+    .btn-sm {
+      padding: 6px 14px;
+      font-size: 0.82rem;
+    }
+
+    .btn-danger {
+      background: #ef4444;
+      color: var(--white);
+    }
+
+    .btn-danger:hover { background: #dc2626; }
+
+    .btn-outline-sm {
+      background: none;
+      border: 1.5px solid var(--border);
+      color: var(--text);
+      padding: 6px 14px;
+      font-size: 0.82rem;
+    }
+
+    .btn-outline-sm:hover { border-color: var(--blue); color: var(--blue); }
+
+    .error-msg {
+      color: #ef4444;
+      font-size: 0.85rem;
+      margin-top: 10px;
+      display: none;
+    }
+
+    /* ── Admin panel ── */
+    #admin-panel { display: none; }
+
+    .admin-layout {
+      display: flex;
+      min-height: calc(100vh - 64px);
+    }
+
+    /* Sidebar */
+    .sidebar {
+      width: 220px;
+      min-width: 220px;
+      background: var(--white);
+      border-right: 1px solid var(--border);
+      padding: 24px 0;
+    }
+
+    .sidebar-label {
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--muted);
+      padding: 0 20px 12px;
+    }
+
+    .sidebar-item {
+      display: block;
+      padding: 10px 20px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--text);
+      cursor: pointer;
+      border-left: 3px solid transparent;
+      transition: background 0.15s, border-color 0.15s, color 0.15s;
+    }
+
+    .sidebar-item:hover {
+      background: var(--light);
+    }
+
+    .sidebar-item.active {
+      background: rgba(245,130,31,0.08);
+      border-left-color: var(--orange);
+      color: var(--navy);
+      font-weight: 600;
+    }
+
+    /* Main content */
+    .admin-main {
+      flex: 1;
+      padding: 32px;
+      overflow-y: auto;
+    }
+
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+
+    .tab-header {
+      margin-bottom: 32px;
+    }
+
+    .tab-header h2 {
+      font-size: 1.4rem;
+      color: var(--navy);
+      margin-bottom: 6px;
+    }
+
+    .tab-header p {
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .fields-section {
+      background: var(--white);
+      border-radius: 12px;
+      padding: 28px;
+      border: 1px solid var(--border);
+      margin-bottom: 24px;
+    }
+
+    .fields-section h3 {
+      font-size: 0.85rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      margin-bottom: 20px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    /* Repeater */
+    .repeater-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .repeater-row {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      background: var(--light);
+      border-radius: var(--radius);
+      padding: 14px;
+      border: 1px solid var(--border);
+    }
+
+    .repeater-row .row-fields {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .repeater-row input {
+      width: 100%;
+      padding: 8px 12px;
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      font-family: var(--font);
+      font-size: 0.88rem;
+      color: var(--text);
+      background: var(--white);
+    }
+
+    .repeater-row input:focus {
+      outline: none;
+      border-color: var(--blue);
+    }
+
+    .row-actions { display: flex; align-items: center; }
+
+    /* Action bar */
+    .action-bar {
+      position: sticky;
+      bottom: 0;
+      background: var(--white);
+      border-top: 1px solid var(--border);
+      padding: 16px 32px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin: 0 -32px -32px;
+    }
+
+    .action-bar-info {
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .save-msg {
+      font-size: 0.85rem;
+      color: var(--green);
+      display: none;
+    }
+
+    @media (max-width: 640px) {
+      .admin-layout { flex-direction: column; }
+      .sidebar { width: 100%; min-width: 0; border-right: none; border-bottom: 1px solid var(--border); padding: 12px 0; display: flex; overflow-x: auto; }
+      .sidebar-label { display: none; }
+      .sidebar-item { white-space: nowrap; border-left: none; border-bottom: 3px solid transparent; padding: 8px 16px; }
+      .sidebar-item.active { border-bottom-color: var(--orange); border-left-color: transparent; background: none; }
+      .admin-main { padding: 20px 16px; }
+      .action-bar { margin: 0 -16px -20px; padding: 12px 16px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top bar -->
+  <div class="topbar">
+    <img src="logo.png" alt="Логотип">
+    <span class="topbar-title">АНО «Светлое Будущее» — Панель управления</span>
+    <span class="topbar-sub">Редактирование содержимого сайта</span>
+  </div>
+
+  <!-- ── Login form ── -->
+  <div class="login-wrap" id="login-screen">
+    <div class="login-card">
+      <img src="logo.png" alt="Логотип">
+      <h1>Вход в панель управления</h1>
+      <p>Введите пароль для доступа к редактированию содержимого сайта</p>
+      <div class="field-group">
+        <label for="password-input">Пароль</label>
+        <input type="password" id="password-input" placeholder="Введите пароль" autocomplete="current-password">
+      </div>
+      <button class="btn btn-primary" id="login-btn">Войти</button>
+      <p class="error-msg" id="error-msg">Неверный пароль. Попробуйте ещё раз.</p>
+    </div>
+  </div>
+
+  <!-- ── Admin panel ── -->
+  <div id="admin-panel">
+    <div class="admin-layout">
+
+      <!-- Sidebar -->
+      <div class="sidebar">
+        <div class="sidebar-label">Разделы</div>
+        <div class="sidebar-item active" data-tab="tab-main">🏠 Главная</div>
+        <div class="sidebar-item" data-tab="tab-projects">📋 Проекты</div>
+        <div class="sidebar-item" data-tab="tab-partners">🤝 Партнёры</div>
+        <div class="sidebar-item" data-tab="tab-reports">📄 Отчёты</div>
+        <div class="sidebar-item" data-tab="tab-contacts">📞 Контакты</div>
+      </div>
+
+      <!-- Main area -->
+      <div class="admin-main">
+
+        <!-- ── Tab: Main ── -->
+        <div class="tab-panel active" id="tab-main">
+          <div class="tab-header">
+            <h2>Главная страница</h2>
+            <p>Основные тексты сайта: заголовок, миссия, контактные данные организации.</p>
+          </div>
+
+          <div class="fields-section">
+            <h3>SEO и мета-данные</h3>
+            <div class="field-group">
+              <label>Заголовок страницы (title в браузере)</label>
+              <input type="text" data-field="meta.title">
+            </div>
+            <div class="field-group">
+              <label>Описание сайта (meta description)</label>
+              <textarea data-field="meta.description" rows="3"></textarea>
+            </div>
+          </div>
+
+          <div class="fields-section">
+            <h3>Главный экран (баннер)</h3>
+            <div class="field-group">
+              <label>Главный заголовок</label>
+              <input type="text" data-field="hero.headline">
+            </div>
+            <div class="field-group">
+              <label>Подзаголовок</label>
+              <input type="text" data-field="hero.subheadline">
+            </div>
+            <div class="field-group">
+              <label>Текст кнопки</label>
+              <input type="text" data-field="hero.cta">
+            </div>
+          </div>
+
+          <div class="fields-section">
+            <h3>Раздел «О нас»</h3>
+            <div class="field-group">
+              <label>Полное официальное название организации</label>
+              <textarea data-field="about.full_name" rows="3"></textarea>
+            </div>
+            <div class="field-group">
+              <label>История основания</label>
+              <textarea data-field="about.founded" rows="3"></textarea>
+            </div>
+            <div class="field-group">
+              <label>Миссия организации</label>
+              <textarea data-field="about.mission" rows="5"></textarea>
+            </div>
+            <div class="field-group">
+              <label>Дополнительный абзац (необязательно)</label>
+              <textarea data-field="about.extra" rows="3"></textarea>
+            </div>
+          </div>
+
+          <div class="fields-section">
+            <h3>Подвал сайта (footer)</h3>
+            <div class="field-group">
+              <label>Название организации</label>
+              <input type="text" data-field="footer.legal">
+            </div>
+            <div class="field-group">
+              <label>Копирайт</label>
+              <input type="text" data-field="footer.copyright">
+            </div>
+          </div>
+        </div>
+
+        <!-- ── Tab: Projects ── -->
+        <div class="tab-panel" id="tab-projects">
+          <div class="tab-header">
+            <h2>Проекты</h2>
+            <p>Карточки проектов на главной странице.</p>
+          </div>
+
+          <div class="fields-section">
+            <h3>Заголовок раздела</h3>
+            <div class="field-group">
+              <label>Название раздела</label>
+              <input type="text" data-field="projects.title">
+            </div>
+          </div>
+
+          <div class="fields-section" id="project-1-section">
+            <h3>Проект 1</h3>
+            <div class="field-group">
+              <label>Название проекта</label>
+              <input type="text" data-field="projects.items.0.name">
+            </div>
+            <div class="field-group">
+              <label>Подзаголовок</label>
+              <input type="text" data-field="projects.items.0.subtitle">
+            </div>
+            <div class="field-group">
+              <label>Описание</label>
+              <textarea data-field="projects.items.0.description" rows="5"></textarea>
+            </div>
+            <div class="field-group">
+              <label>Иконка (эмодзи)</label>
+              <input type="text" data-field="projects.items.0.icon" style="max-width:120px;">
+            </div>
+          </div>
+
+          <div class="fields-section" id="project-2-section">
+            <h3>Проект 2</h3>
+            <div class="field-group">
+              <label>Название проекта</label>
+              <input type="text" data-field="projects.items.1.name">
+            </div>
+            <div class="field-group">
+              <label>Подзаголовок</label>
+              <input type="text" data-field="projects.items.1.subtitle">
+            </div>
+            <div class="field-group">
+              <label>Описание</label>
+              <textarea data-field="projects.items.1.description" rows="5"></textarea>
+            </div>
+            <div class="field-group">
+              <label>Иконка (эмодзи)</label>
+              <input type="text" data-field="projects.items.1.icon" style="max-width:120px;">
+            </div>
+          </div>
+        </div>
+
+        <!-- ── Tab: Partners ── -->
+        <div class="tab-panel" id="tab-partners">
+          <div class="tab-header">
+            <h2>Партнёры</h2>
+            <p>Список организаций-партнёров. Добавьте или удалите партнёров.</p>
+          </div>
+
+          <div class="fields-section">
+            <h3>Заголовок и примечание</h3>
+            <div class="field-group">
+              <label>Название раздела</label>
+              <input type="text" data-field="partners.title">
+            </div>
+            <div class="field-group">
+              <label>Текст при отсутствии партнёров</label>
+              <textarea data-field="partners.note" rows="3"></textarea>
+            </div>
+          </div>
+
+          <div class="fields-section">
+            <h3>Список партнёров</h3>
+            <div class="repeater-list" id="partners-repeater"></div>
+            <button class="btn btn-outline-sm" id="add-partner">+ Добавить партнёра</button>
+          </div>
+        </div>
+
+        <!-- ── Tab: Reports ── -->
+        <div class="tab-panel" id="tab-reports">
+          <div class="tab-header">
+            <h2>Отчёты</h2>
+            <p>Список отчётов о деятельности организации.</p>
+          </div>
+
+          <div class="fields-section">
+            <h3>Заголовок и примечание</h3>
+            <div class="field-group">
+              <label>Название раздела</label>
+              <input type="text" data-field="reports.title">
+            </div>
+            <div class="field-group">
+              <label>Текст при отсутствии отчётов</label>
+              <textarea data-field="reports.note" rows="3"></textarea>
+            </div>
+          </div>
+
+          <div class="fields-section">
+            <h3>Список отчётов</h3>
+            <div class="repeater-list" id="reports-repeater"></div>
+            <button class="btn btn-outline-sm" id="add-report">+ Добавить отчёт</button>
+          </div>
+        </div>
+
+        <!-- ── Tab: Contacts ── -->
+        <div class="tab-panel" id="tab-contacts">
+          <div class="tab-header">
+            <h2>Контакты</h2>
+            <p>Адрес, телефон, email и часы работы организации.</p>
+          </div>
+
+          <div class="fields-section">
+            <h3>Контактная информация</h3>
+            <div class="field-group">
+              <label>Адрес</label>
+              <input type="text" data-field="contacts.address">
+            </div>
+            <div class="field-group">
+              <label>Телефон (для отображения, например: +7 (912) 243-82-05)</label>
+              <input type="text" data-field="contacts.phone">
+            </div>
+            <div class="field-group">
+              <label>Телефон для ссылки (только цифры, например: +79122438205)</label>
+              <input type="text" data-field="contacts.phone_raw">
+            </div>
+            <div class="field-group">
+              <label>Email</label>
+              <input type="email" data-field="contacts.email">
+            </div>
+            <div class="field-group">
+              <label>Часы работы</label>
+              <input type="text" data-field="contacts.hours">
+            </div>
+            <div class="field-group">
+              <label>Ссылка на Яндекс.Карты</label>
+              <input type="url" data-field="contacts.map_url">
+            </div>
+          </div>
+        </div>
+
+        <!-- Action bar -->
+        <div class="action-bar">
+          <span class="action-bar-info">
+            После скачивания замените файл <strong>content.js</strong> на сервере
+          </span>
+          <div style="display:flex;gap:12px;align-items:center;">
+            <span class="save-msg" id="save-msg">✓ Файл сформирован и скачан</span>
+            <button class="btn btn-success" id="download-btn">
+              ⬇ Скачать content.js
+            </button>
+          </div>
+        </div>
+
+      </div><!-- /admin-main -->
+    </div><!-- /admin-layout -->
+  </div><!-- /admin-panel -->
+
+  <script src="content.js"></script>
+  <script src="admin.js"></script>
+
+</body>
+</html>

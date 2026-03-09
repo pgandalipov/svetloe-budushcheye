@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="">
+  <title>АНО «Светлое Будущее»</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ════════════════════════════════════
+       NAVBAR
+  ════════════════════════════════════ -->
+  <header class="navbar" id="navbar">
+    <div class="container">
+      <a href="#top" class="nav-logo">
+        <img src="logo.png" alt="Логотип АНО Светлое Будущее">
+        <span class="nav-logo-text">
+          <span class="nav-logo-title">АНО «Светлое Будущее»</span>
+          <span class="nav-logo-sub">Центр реабилитации и адаптации</span>
+        </span>
+      </a>
+
+      <nav class="nav-links" id="nav-links" role="navigation" aria-label="Основное меню">
+        <a href="#about"    data-key="nav.about">О нас</a>
+        <a href="#projects" data-key="nav.projects">Проекты</a>
+        <a href="#partners" data-key="nav.partners">Партнёры</a>
+        <a href="#reports"  data-key="nav.reports">Отчёты</a>
+        <a href="#contacts" data-key="nav.contacts">Контакты</a>
+      </nav>
+
+      <button class="nav-toggle" id="nav-toggle" aria-label="Открыть меню" aria-expanded="false">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- ════════════════════════════════════
+       HERO
+  ════════════════════════════════════ -->
+  <section class="hero" id="top">
+    <div class="container">
+      <div class="hero-content">
+        <div class="hero-badge">АНО «Светлое Будущее»</div>
+        <h1 class="hero-title" data-key="hero.headline">Помогаем детям и ветеранам обрести новый путь</h1>
+        <p class="hero-subtitle" data-key="hero.subheadline">Психологическая поддержка, реабилитация и социальная адаптация</p>
+        <div class="hero-actions">
+          <a href="#about" class="btn btn-primary" data-key="hero.cta">Узнать больше</a>
+          <a href="#contacts" class="btn btn-outline">Связаться с нами</a>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="hero-logo-wrap">
+          <img src="logo.png" alt="АНО Светлое Будущее">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════════════════════════════════
+       ABOUT
+  ════════════════════════════════════ -->
+  <section class="about" id="about">
+    <div class="container">
+      <div class="about-header">
+        <h2 class="section-title" data-key="about.title">О нас</h2>
+      </div>
+      <div class="about-text">
+        <p data-key="about.mission"></p>
+        <p data-key="about.extra" id="about-extra"></p>
+        <div class="about-fullname">
+          <p>Полное официальное название</p>
+          <strong data-key="about.full_name"></strong>
+        </div>
+      </div>
+      <div class="about-side">
+        <div class="about-stat-box">
+          <div class="stat-label">История организации</div>
+          <div class="stat-value" data-key="about.founded"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════════════════════════════════
+       PROJECTS
+  ════════════════════════════════════ -->
+  <section class="projects" id="projects">
+    <div class="container">
+      <div class="projects-header">
+        <h2 class="section-title" data-key="projects.title">Наши проекты</h2>
+      </div>
+      <div class="projects-grid" id="projects-list">
+        <!-- Rendered by JS from CONTENT.projects.items -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════════════════════════════════
+       PARTNERS
+  ════════════════════════════════════ -->
+  <section class="partners" id="partners">
+    <div class="container">
+      <div class="partners-header">
+        <h2 class="section-title" data-key="partners.title">Партнёры</h2>
+      </div>
+      <div id="partners-list">
+        <!-- Rendered by JS from CONTENT.partners.items -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════════════════════════════════
+       REPORTS
+  ════════════════════════════════════ -->
+  <section class="reports" id="reports">
+    <div class="container">
+      <div class="reports-header">
+        <h2 class="section-title" data-key="reports.title">Отчёты о нашей работе</h2>
+      </div>
+      <div id="reports-list">
+        <!-- Rendered by JS from CONTENT.reports.items -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════════════════════════════════
+       CONTACTS
+  ════════════════════════════════════ -->
+  <section class="contacts" id="contacts">
+    <div class="container">
+      <div class="contacts-header">
+        <h2 class="section-title" data-key="contacts.title">Контакты</h2>
+      </div>
+      <div class="contacts-grid">
+        <div class="contacts-list">
+
+          <div class="contact-item">
+            <div class="contact-icon">📍</div>
+            <div class="contact-body">
+              <div class="contact-label">Адрес</div>
+              <div class="contact-value" data-key="contacts.address"></div>
+            </div>
+          </div>
+
+          <div class="contact-item">
+            <div class="contact-icon">📞</div>
+            <div class="contact-body">
+              <div class="contact-label">Телефон</div>
+              <div class="contact-value">
+                <a id="contact-phone-link" href="tel:+79122438205" data-key="contacts.phone"></a>
+              </div>
+            </div>
+          </div>
+
+          <div class="contact-item">
+            <div class="contact-icon">✉️</div>
+            <div class="contact-body">
+              <div class="contact-label">Email</div>
+              <div class="contact-value">
+                <a id="contact-email-link" href="mailto:ipimonov@yandex.ru" data-key="contacts.email"></a>
+              </div>
+            </div>
+          </div>
+
+          <div class="contact-item">
+            <div class="contact-icon">🕐</div>
+            <div class="contact-body">
+              <div class="contact-label">Режим работы</div>
+              <div class="contact-value" data-key="contacts.hours"></div>
+            </div>
+          </div>
+
+        </div>
+
+        <div class="contacts-map">
+          <div class="map-placeholder">
+            <div class="map-icon">🗺️</div>
+            <p data-key="contacts.address">г. Екатеринбург, ул. Гурзуфская, 23</p>
+            <a id="map-link" href="#" class="btn btn-primary" target="_blank" rel="noopener">
+              Открыть в Яндекс.Картах
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════════════════════════════════
+       FOOTER
+  ════════════════════════════════════ -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-left">
+        <img src="logo.png" alt="АНО Светлое Будущее">
+        <div>
+          <span class="footer-org" data-key="footer.legal">АНО «Светлое Будущее»</span>
+          <div class="footer-copy" data-key="footer.copyright">© 2025 Все права защищены</div>
+        </div>
+      </div>
+      <nav class="footer-nav" aria-label="Навигация в подвале">
+        <a href="#about"    data-key="nav.about">О нас</a>
+        <a href="#projects" data-key="nav.projects">Проекты</a>
+        <a href="#contacts" data-key="nav.contacts">Контакты</a>
+      </nav>
+    </div>
+  </footer>
+
+  <!-- ════════════════════════════════════
+       SCRIPTS
+  ════════════════════════════════════ -->
+  <script src="content.js"></script>
+  <script>
+  (function () {
+    'use strict';
+
+    /* ── Helper: get nested value by dot-path ── */
+    function get(obj, path) {
+      return path.split('.').reduce(function (acc, k) {
+        if (acc == null) return '';
+        return isNaN(k) ? acc[k] : acc[parseInt(k, 10)];
+      }, obj);
+    }
+
+    /* ── Populate data-key elements ── */
+    document.querySelectorAll('[data-key]').forEach(function (el) {
+      var val = get(CONTENT, el.dataset.key);
+      if (val == null || val === '') {
+        if (el.id === 'about-extra') el.style.display = 'none';
+        return;
+      }
+      el.textContent = val;
+    });
+
+    /* ── Update meta ── */
+    document.title = CONTENT.meta.title;
+    var metaDesc = document.querySelector('meta[name="description"]');
+    if (metaDesc) metaDesc.setAttribute('content', CONTENT.meta.description);
+
+    /* ── Update phone/email href and map link ── */
+    var phoneLink = document.getElementById('contact-phone-link');
+    if (phoneLink) phoneLink.href = 'tel:' + CONTENT.contacts.phone_raw;
+
+    var emailLink = document.getElementById('contact-email-link');
+    if (emailLink) emailLink.href = 'mailto:' + CONTENT.contacts.email;
+
+    var mapLink = document.getElementById('map-link');
+    if (mapLink) mapLink.href = CONTENT.contacts.map_url;
+
+    /* ── Render project cards ── */
+    var projectsContainer = document.getElementById('projects-list');
+    if (projectsContainer) {
+      CONTENT.projects.items.forEach(function (p, i) {
+        var card = document.createElement('div');
+        card.className = 'project-card project-card--' + (i + 1);
+        card.innerHTML =
+          '<div class="project-icon">' + (p.icon || '') + '</div>' +
+          '<h3>' + p.name + '</h3>' +
+          '<p class="project-subtitle">' + p.subtitle + '</p>' +
+          '<p>' + p.description + '</p>';
+        projectsContainer.appendChild(card);
+      });
+    }
+
+    /* ── Render partners ── */
+    var partnersContainer = document.getElementById('partners-list');
+    if (partnersContainer) {
+      if (!CONTENT.partners.items || CONTENT.partners.items.length === 0) {
+        partnersContainer.innerHTML =
+          '<div class="partners-empty"><p>' + CONTENT.partners.note + '</p></div>';
+      } else {
+        var list = document.createElement('div');
+        list.className = 'partners-list';
+        CONTENT.partners.items.forEach(function (p) {
+          var item = document.createElement('div');
+          item.className = 'partner-item';
+          if (p.url) {
+            item.innerHTML = '<a href="' + p.url + '" target="_blank" rel="noopener">' + p.name + '</a>';
+          } else {
+            item.textContent = p.name;
+          }
+          list.appendChild(item);
+        });
+        partnersContainer.appendChild(list);
+      }
+    }
+
+    /* ── Render reports ── */
+    var reportsContainer = document.getElementById('reports-list');
+    if (reportsContainer) {
+      if (!CONTENT.reports.items || CONTENT.reports.items.length === 0) {
+        reportsContainer.innerHTML =
+          '<div class="reports-empty"><p>' + CONTENT.reports.note + '</p></div>';
+      } else {
+        var rows = document.createElement('div');
+        rows.className = 'reports-items';
+        CONTENT.reports.items.forEach(function (r) {
+          var row = document.createElement('div');
+          row.className = 'report-row';
+          row.innerHTML =
+            '<span class="report-year">' + r.year + '</span>' +
+            '<span class="report-title">' +
+              (r.url
+                ? '<a href="' + r.url + '" target="_blank" rel="noopener">' + r.title + '</a>'
+                : r.title) +
+            '</span>' +
+            (r.url ? '<span class="report-download">📄</span>' : '');
+          rows.appendChild(row);
+        });
+        reportsContainer.appendChild(rows);
+      }
+    }
+
+    /* ── Navbar scroll shadow ── */
+    var navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', function () {
+      navbar.classList.toggle('scrolled', window.scrollY > 10);
+    }, { passive: true });
+
+    /* ── Hamburger menu ── */
+    var toggle = document.getElementById('nav-toggle');
+    var navLinks = document.getElementById('nav-links');
+    if (toggle && navLinks) {
+      toggle.addEventListener('click', function () {
+        var isOpen = navLinks.classList.toggle('open');
+        toggle.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+      });
+      /* Close on link click (mobile) */
+      navLinks.querySelectorAll('a').forEach(function (a) {
+        a.addEventListener('click', function () {
+          navLinks.classList.remove('open');
+          toggle.setAttribute('aria-expanded', 'false');
+        });
+      });
+    }
+
+    /* ── Active nav link on scroll ── */
+    var sections = document.querySelectorAll('section[id]');
+    var navAnchors = document.querySelectorAll('.nav-links a[href^="#"]');
+    window.addEventListener('scroll', function () {
+      var scrollPos = window.scrollY + 100;
+      sections.forEach(function (s) {
+        if (scrollPos >= s.offsetTop && scrollPos < s.offsetTop + s.offsetHeight) {
+          navAnchors.forEach(function (a) {
+            a.classList.toggle('active', a.getAttribute('href') === '#' + s.id);
+          });
+        }
+      });
+    }, { passive: true });
+
+  })();
+  </script>
+
+</body>
+</html>
